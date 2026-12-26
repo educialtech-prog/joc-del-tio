@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#5d22bd">
+  <title>El misteri del Tió de Nadal</title>
+  <style>
+    :root{--ink:#281647;--purple:#5925ad;--purple-dark:#39166e;--cream:#fff8df;--pink:#ff3974;--red:#f53f4b;--green:#00b976;--yellow:#ffda4a;--blue:#1cbdff;--white:#fff;--line:#eadbf9}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:#f8e9ff;color:var(--ink);font-family:ui-rounded,"Nunito","Trebuchet MS",system-ui,sans-serif;background-image:radial-gradient(circle at 5% 8%,#ffd1eb 0,transparent 28%),radial-gradient(circle at 98% 90%,#b5f3d9 0,transparent 26%);overflow-x:hidden}
+    button{font:inherit;cursor:pointer;touch-action:manipulation}
+    button:focus-visible{outline:4px solid #148df1;outline-offset:3px}
+    button:disabled{cursor:default}
+    .shell{max-width:1180px;margin:auto;padding:20px 24px 24px}
+    header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:1000;font-size:1.04rem;letter-spacing:-.03em}
+    .mark{display:grid;place-items:center;width:44px;height:44px;background:var(--purple);border-radius:15px;font-size:26px;box-shadow:0 4px 0 #36166e;transform:rotate(-5deg)}
+    .top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:end}
+    .small-btn{border:2px solid #d5b9ef;background:white;border-radius:100px;padding:9px 13px;color:var(--purple-dark);font-weight:850;font-size:.84rem;white-space:nowrap;box-shadow:0 3px 0 #e7d0f7}
+    .small-btn:hover{background:#ffedf8}
+    .music-note{font-size:.77rem;min-height:1.2em;text-align:right;color:var(--purple-dark);font-weight:700;margin:-9px 3px 12px}
+    .intro{display:flex;justify-content:space-between;gap:16px;align-items:end;margin-bottom:20px}
+    .eyebrow{display:inline-flex;align-items:center;gap:6px;background:#ffe057;color:#573a00;font-weight:950;letter-spacing:.07em;padding:6px 12px;border-radius:100px;text-transform:uppercase;font-size:.73rem;transform:rotate(-2deg)}
+    h1{font-size:clamp(2rem,4.2vw,3.8rem);line-height:1.03;letter-spacing:-.06em;margin:10px 0 7px;font-weight:1000;color:#3c156d}
+    h1 span{color:#e92869}
+    .intro p{font-size:clamp(.94rem,1.8vw,1.12rem);margin:0;font-weight:700;color:#5e427a}
+    .score{flex:none;padding:12px 18px;background:#fff;border:2px solid #e7c8fa;border-radius:20px;box-shadow:0 5px 0 #e9cffa;display:flex;align-items:center;gap:12px;text-align:left}
+    .score-icon{font-size:2rem}
+    .score strong{display:block;font-size:1.58rem;color:var(--purple);line-height:1}
+    .score small{font-weight:800;color:#695087}
+    .layout{display:grid;grid-template-columns:1.02fr 1fr;gap:20px;align-items:stretch}
+    .stage{position:relative;isolation:isolate;border-radius:29px;overflow:hidden;background:linear-gradient(145deg,#45148b 0%,#6b24c5 50%,#972bea 100%);color:#fff;box-shadow:0 9px 0 #421481,0 16px 30px #4c158d32;border:3px solid #fff;display:flex;flex-direction:column;min-width:0}
+    .stage::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(#ffffff44 1px,transparent 2px);background-size:27px 27px;mask-image:linear-gradient(#000,transparent 80%)}
+    .stage-title{align-self:flex-start;margin:18px 18px 0;display:flex;align-items:center;gap:8px;background:#2e0e62a0;border:1px solid #ffffff50;border-radius:100px;padding:9px 14px;font-weight:900;font-size:.92rem;z-index:3}
+    .dot{display:inline-block;width:10px;height:10px;background:#ffdd47;border-radius:50%;box-shadow:0 0 0 4px #ffdd4733}
+    .ready .dot{background:#40f9a0;box-shadow:0 0 0 4px #40f9a033}
+    .scene{position:relative;min-height:310px;flex:1;display:grid;place-items:center;overflow:hidden}
+    .star{position:absolute;color:#ffdd75;font-size:25px;filter:drop-shadow(0 3px 0 #5c2691);animation:twinkle 2.5s infinite alternate;pointer-events:none}
+    .star.s1{left:10%;top:12%;transform:rotate(-12deg)}.star.s2{right:12%;top:8%;font-size:36px;animation-delay:.7s}.star.s3{right:8%;bottom:25%;font-size:18px;animation-delay:1s}.star.s4{left:25%;top:2%;font-size:15px;animation-delay:1.3s}
+    @keyframes twinkle{to{opacity:.55;scale:.8}}
+    .garland{position:absolute;top:-18px;left:-4%;width:108%;height:88px;border-bottom:3px solid #e8a7ff;border-radius:50%;display:flex;justify-content:space-between;align-items:flex-end;transform:rotate(-6deg);padding:0 10%}
+    .garland i{display:block;width:13px;height:19px;border-radius:45%;background:#ffdd48;box-shadow:0 0 15px #ffdf51;margin-bottom:-10px}
+    .garland i:nth-child(3n){background:#49f6ab;box-shadow:0 0 15px #49f6ab}.garland i:nth-child(3n + 1){background:#ff5e91;box-shadow:0 0 13px #ff5e91}
+    .snow-ground{position:absolute;inset:auto -12% -25px;height:90px;border-radius:50% 50% 0 0;background:#f9ecff;box-shadow:0 -8px 0 #d9b2ff inset}
+    .tree{position:absolute;font-size:clamp(65px,10vw,112px);bottom:41px;left:1%;filter:drop-shadow(0 7px 0 #46217a84);transform:rotate(-8deg)}
+    .tree.right{left:auto;right:0%;bottom:27px;font-size:clamp(49px,8vw,80px);transform:rotate(8deg)}
+    .tio{position:relative;width:min(78%,350px);aspect-ratio:1.23;filter:drop-shadow(0 10px 0 #32114f45);margin-top:20px;z-index:2;transform-origin:50% 75%}
+    .tio.hit{animation:bonk .36s ease}
+    @keyframes bonk{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg) scale(1.02,.92)}60%{transform:rotate(4deg) scale(.98,1.04)}}
+    .shadow{position:absolute;bottom:2%;left:10%;width:83%;height:13%;border-radius:50%;background:#2b0d5f40}
+    .leg{position:absolute;width:9%;height:29%;background:linear-gradient(90deg,#7c3d20,#bd7744 58%,#663217);border:4px solid #55291e;border-radius:15px;bottom:6%;z-index:1;transform-origin:50% 10%}
+    .leg.one{left:25%;transform:rotate(20deg)}.leg.two{right:17%;transform:rotate(-19deg)}
+    .log{position:absolute;left:21%;top:30%;width:72%;height:48%;border-radius:45% 28% 22% 43%;background:repeating-linear-gradient(8deg,#8b472c 0 6px,#b6743d 6px 16px,#c38348 16px 19px);border:4px solid #522719;box-shadow:inset 0 -12px 0 #71381e80;transform:rotate(7deg);z-index:2}
+    .log::after{content:"";position:absolute;right:8%;bottom:14%;width:24%;height:5%;background:#6b311d;border-radius:99px;box-shadow:-25px -21px 0 #6b311d80}
+    .blanket{position:absolute;top:24%;left:46%;width:52%;height:66%;background:repeating-linear-gradient(90deg,#ff315d 0 19px,#dc1a47 19px 34px,#ff4863 34px 49px);border:4px solid #9c1539;border-radius:24px 32px 16px 17px;transform:rotate(7deg);z-index:3;box-shadow:inset -12px -14px #b9103a38}
+    .blanket::before{content:"";position:absolute;inset:0;border-radius:19px;background:repeating-linear-gradient(0deg,#ffcc693b 0 9px,transparent 9px 32px)}
+    .blanket::after{content:"✦  ✦  ✦";position:absolute;bottom:2%;left:1%;right:1%;text-align:center;letter-spacing:1px;color:#ffe36d;font-size:clamp(15px,3vw,26px);font-weight:900}
+    .face{position:absolute;left:4%;top:22%;width:50%;height:59%;border-radius:50%;background:radial-gradient(ellipse at 42% 42%,#ffd89c 0 34%,#f6ba72 35% 47%,#c77d46 48% 51%,#e6a76a 52% 62%,#8c4529 63% 70%,#a15a31 71%);border:5px solid #532a21;box-shadow:inset 2px 3px 0 #ffe2aa9c;z-index:5;transform:rotate(-8deg)}
+    .eye{position:absolute;top:36%;height:17%;width:10%;background:#351e37;border-radius:50%;box-shadow:inset 3px 3px 0 #ffffff}
+    .eye.left{left:24%}.eye.right{right:24%}
+    .nose{position:absolute;width:22%;height:17%;top:51%;left:39%;background:linear-gradient(#ffb189,#eb7654);border:2px solid #b66b45;border-radius:50%;box-shadow:0 3px 0 #a85f352c}
+    .cheek{position:absolute;top:61%;width:18%;height:9%;background:#ff777b;opacity:.82;border-radius:50%}.cheek.left{left:10%}.cheek.right{right:10%}
+    .smile{position:absolute;top:64%;left:37%;width:26%;height:17%;border:5px solid #572b2c;border-top:0;border-left:0;border-right:0;border-radius:0 0 50% 50%}
+    .hat{position:absolute;z-index:6;left:3%;top:1%;width:52%;height:33%;transform:rotate(-9deg)}
+    .hat-top{position:absolute;width:84%;height:85%;left:8%;top:0;background:#ef264b;border:4px solid #8e183a;border-radius:65% 48% 38% 30%;box-shadow:inset -14px -7px #c61644;transform:skewX(-11deg)}
+    .hat-top::after{content:"";position:absolute;left:15%;top:15%;width:40%;height:16%;background:#ff6d86;border-radius:99px;transform:rotate(-15deg)}
+    .hat-band{position:absolute;bottom:0;left:0;width:100%;height:30%;border-radius:18px;background:#28213d;border:3px solid #201728;box-shadow:0 3px 0 #6d2037}
+    .tio.ready .eye{animation:blink 2.5s infinite}
+    @keyframes blink{0%,90%,100%{scale:1}95%{scale:1 .15}}
+    .stick{position:absolute;z-index:7;right:14%;top:9%;height:124px;width:13px;background:linear-gradient(90deg,#6b371a,#e7b367 60%,#9f602a);border:3px solid #602c16;border-radius:20px;transform:rotate(35deg);transform-origin:90% 90%;opacity:0;pointer-events:none}
+    .stick.swing{animation:swing .4s ease}
+    @keyframes swing{0%{opacity:1;transform:rotate(65deg)}45%{opacity:1;transform:rotate(-43deg) translate(-15px,30px)}100%{opacity:0;transform:rotate(55deg)}}
+    .surprise{display:none;position:absolute;z-index:8;right:8%;bottom:12%;font-size:clamp(60px,10vw,100px);filter:drop-shadow(0 6px 0 #8024a266)}
+    .surprise.show{display:block;animation:popGift .65s cubic-bezier(.15,1.2,.35,1) both}
+    @keyframes popGift{0%{transform:translate(-80px,20px) rotate(-35deg) scale(0)}100%{transform:translate(0,0) rotate(9deg) scale(1)}}
+    .stage-bottom{position:relative;background:#32116990;padding:13px 15px 16px;z-index:3;text-align:center}
+    .inventory-label{display:flex;justify-content:space-between;align-items:center;font-size:.82rem;font-weight:850;color:#f0dcff;margin:0 0 10px}
+    .inventory{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+    .slot{aspect-ratio:1;min-width:0;display:grid;place-items:center;background:#fff2;border:2px dashed #d2a4f5;border-radius:11px;font-size:clamp(1.12rem,2.4vw,1.85rem);color:#e1c3fb}
+    .slot.filled{background:#ffe366;border:2px solid #fff4ad;box-shadow:0 3px 0 #c9a323}
+    .panel{border:3px solid #fff;border-radius:29px;background:#fffdf6;box-shadow:0 9px 0 #dec9ed,0 16px 30px #713daf15;padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;min-width:0}
+    .progress-row{display:flex;align-items:center;justify-content:space-between;font-size:.85rem;font-weight:900;color:#7542b1;margin-bottom:9px;gap:8px}
+    .steps{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-bottom:24px}
+    .steps span{height:9px;background:#e8dcf5;border-radius:99px}
+    .steps span.current{background:#ff3a8b;box-shadow:0 0 0 3px #ffd6e9}
+    .steps span.done{background:#00bb76}
+    #playArea{flex:1;display:flex;flex-direction:column}
+    .question-kicker{display:flex;align-items:center;gap:8px;font-size:.87rem;font-weight:900;color:#8a37b2;text-transform:uppercase;letter-spacing:.06em}
+    .q-icon{display:inline-grid;place-items:center;background:#ffed93;border-radius:12px;width:43px;height:43px;font-size:26px}
+    h2{margin:12px 0 17px;font-size:clamp(1.48rem,2.6vw,2.15rem);font-weight:1000;line-height:1.13;letter-spacing:-.045em;color:#3a195d}
+    .answers{display:grid;gap:10px}
+    .answer{width:100%;text-align:left;display:flex;align-items:center;gap:12px;border:2px solid #e4d7f0;border-radius:16px;padding:9px 12px;min-height:64px;background:#fff;color:#392355;font-weight:850;font-size:clamp(1rem,1.75vw,1.12rem);box-shadow:0 4px 0 #e8dcef;transition:transform .15s,background .15s,border .15s}
+    .answer:hover:not(:disabled){transform:translateY(-2px);background:#fff1fc;border-color:#bc83e6}
+    .answer:active:not(:disabled){transform:translateY(3px);box-shadow:none}
+    .answer .emoji{width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;font-size:25px;border-radius:10px;background:#ffe2a6}
+    .answer:nth-child(2) .emoji{background:#d6f8cd}.answer:nth-child(3) .emoji{background:#d7eaff}
+    .answer .letter{margin-left:auto;color:#a78cba;font-size:.84rem;font-weight:900}
+    .answer.bad{background:#ffe9ed;border-color:#fb7a83;box-shadow:0 4px 0 #f7b2b8;animation:shake .3s ease}
+    @keyframes shake{25%,75%{transform:translateX(-4px)}50%{transform:translateX(4px)}}
+    .feedback{margin-top:13px;min-height:24px;color:#804b96;font-size:.96rem;font-weight:800}
+    .feedback.error{color:#b22149}
+    .helper{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:10px}
+    .hint-btn{background:transparent;color:#7833b3;border:none;padding:8px 0;font-weight:850;text-decoration:underline;text-underline-offset:3px;font-size:.9rem}
+    .meta-note{color:#806997;font-size:.78rem;font-weight:750;text-align:right}
+    .success-tag{display:inline-flex;align-items:center;gap:6px;background:#cbf9dd;color:#126942;padding:7px 12px;border-radius:100px;font-weight:950;font-size:.86rem;align-self:start}
+    .big-emoji{font-size:3.3rem;line-height:1;margin:7px 0 3px}
+    .success-text{font-size:1.08rem;font-weight:750;color:#654385;line-height:1.5;margin:0 0 15px}
+    .hits{display:flex;justify-content:center;gap:12px;margin:12px 0 18px}
+    .hit-dot{display:grid;place-items:center;width:51px;height:51px;border-radius:16px;background:#f2e7fe;border:2px solid #dfc5fa;font-size:1.4rem;filter:grayscale(.7);opacity:.7;transform:rotate(-4deg)}
+    .hit-dot.done{background:#ffdb4a;border-color:#efb41b;opacity:1;filter:none;box-shadow:0 4px 0 #e1ad22;transform:rotate(4deg)}
+    .cta{display:block;width:100%;margin-top:auto;border:0;border-radius:17px;background:#ff366f;color:white;font-size:clamp(1.15rem,2.5vw,1.4rem);font-weight:1000;padding:17px 18px;box-shadow:0 6px 0 #b31e50;transition:transform .13s,box-shadow .13s}
+    .cta:hover{background:#ff1c60;transform:translateY(-2px);box-shadow:0 8px 0 #b31e50}
+    .cta:active{transform:translateY(5px);box-shadow:0 1px 0 #b31e50}
+    .cta.green{background:#00ae6d;box-shadow:0 6px 0 #087b50}
+    .cta.green:hover{background:#00c77b}
+    .gift-reveal{font-size:clamp(3.9rem,8vw,6rem);text-align:center;margin:5px 0 8px;animation:giftBounce .7s both}
+    @keyframes giftBounce{0%{transform:scale(.3) rotate(-18deg)}65%{transform:scale(1.15) rotate(7deg)}100%{transform:scale(1) rotate(0)}}
+    .reward-name{text-align:center;font-weight:1000;font-size:1.35rem;color:#ae2362;margin:0 0 18px}
+    .final-gifts{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;font-size:2.1rem;margin:12px 0 18px}
+    .confetti{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
+    .confetti i{position:absolute;left:50%;top:45%;width:12px;height:20px;border-radius:2px;animation:fly 1.25s ease-out both}
+    @keyframes fly{0%{transform:translate(-50%,-50%) scale(.6) rotate(0);opacity:1}85%{opacity:1}100%{transform:translate(var(--x),var(--y)) scale(.9) rotate(var(--r));opacity:0}}
+    footer{margin-top:23px;text-align:center;font-size:.8rem;color:#74568c;font-weight:700}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media(min-width:1000px){.shell{padding-top:27px}.scene{min-height:345px}}
+    @media(max-width:850px){.shell{padding:16px}.layout{grid-template-columns:1fr;gap:18px}.scene{min-height:280px}.tio{width:min(70%,305px)}.stage-title{margin:13px 13px 0}.stage-bottom{padding:11px 15px 13px}.inventory{max-width:390px;margin:auto}.inventory-label{max-width:390px;margin:0 auto 8px}.panel{padding:22px}.intro{align-items:center}.score{padding:10px 12px}.score-icon{font-size:1.4rem}.score strong{font-size:1.25rem}.score small{font-size:.7rem}}
+    @media(max-width:460px){.shell{padding:12px}.brand{font-size:.85rem}.mark{width:36px;height:36px;font-size:21px;border-radius:11px}.small-btn{font-size:.73rem;padding:7px 9px}.top-actions{gap:5px}.intro{align-items:flex-start;gap:8px}.intro p{line-height:1.35}.score{gap:5px;flex-direction:column;text-align:center;padding:8px}.score small{font-size:.65rem}.scene{min-height:230px}.tio{width:min(75%,254px)}.stage-title{padding:6px 11px;font-size:.8rem}.panel{padding:18px;border-radius:22px}.stage{border-radius:22px}.steps{margin-bottom:20px}.answer{min-height:58px}.answer .emoji{width:35px;height:35px;flex-basis:35px;font-size:22px}.music-note{text-align:left}.tree{bottom:29px}.tree.right{bottom:20px}.slot{border-radius:8px}.stick{height:100px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+    /* Components dels vuit minijocs */
+    .challenge-name{line-height:1.15}
+    .challenge-desc{font-size:.97rem;font-weight:750;color:#654385;line-height:1.38;margin:-7px 0 15px}
+    .minigame{display:grid;gap:12px}
+    .tile-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+    .tile-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .tile{min-width:0;min-height:86px;padding:8px 5px;border:2px solid #e6d3f6;border-radius:17px;background:#fff0c1;display:grid;justify-items:center;align-content:center;gap:4px;color:#47226a;box-shadow:0 4px 0 #e7d0f0;transition:transform .15s,background .15s;border-bottom-width:3px}
+    .tile:nth-child(3n+2){background:#d9f9e3}.tile:nth-child(3n){background:#e3ddff}.tile:nth-child(4n){background:#ffdcec}.tile:nth-child(5n){background:#c9f0ff}
+    .tile:hover:not(:disabled),.letter-key:hover:not(:disabled),.number-key:hover,.door:hover:not(:disabled),.match-card:hover:not(:disabled){transform:translateY(-3px);filter:saturate(1.3)}
+    .tile:active:not(:disabled),.letter-key:active:not(:disabled),.number-key:active,.door:active:not(:disabled),.match-card:active:not(:disabled){transform:translateY(3px);box-shadow:none}
+    .tile-icon{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.12}
+    .tile-label{font-size:.86rem;font-weight:950;line-height:1.12;text-align:center;overflow-wrap:anywhere}
+    .tile.chosen,.match-card.chosen{background:#aaf6bf;border-color:#00b976;box-shadow:0 4px 0 #38b76d;color:#07563a}
+    .tile.chosen::after{content:'✓';position:absolute;align-self:start;justify-self:end;font-weight:1000;font-size:1.03rem;color:#087343;background:#e6fff0;border-radius:99px;width:22px;height:22px}
+    .tile{position:relative}
+    .tile.bad,.match-card.bad{background:#ffd6df;border-color:#fb7a83;animation:shake .3s ease}
+    .mini-counter{background:#eee3ff;color:#633391;border-radius:99px;font-weight:950;font-size:.86rem;padding:6px 12px;justify-self:start}
+    .feedback.success{color:#087d4c}
+    .feedback{line-height:1.3;min-height:2.6em;margin-bottom:0}
+    .riddle-scene{background:linear-gradient(115deg,#c1edff,#e7d9ff);border:2px solid #b6d9fc;border-radius:16px;text-align:center;font-size:2.3rem;padding:8px}
+    .letter-slots{display:flex;justify-content:center;gap:8px;margin:6px 0 3px}
+    .letter-slot{display:grid;place-items:center;max-width:60px;width:18%;aspect-ratio:1;border:3px dashed #c9a5eb;border-radius:14px;background:#f8eaff;color:#b281d4;font-weight:1000;font-size:clamp(1.4rem,4vw,2.1rem)}
+    .letter-slot.filled{border-style:solid;border-color:#ffb11a;background:#ffe875;color:#714000;box-shadow:0 4px 0 #f4ba41}
+    .letter-bank{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:4px 0}
+    .letter-key,.number-key{min-width:0;min-height:44px;background:#6a29c7;color:white;border:2px solid #5121a2;border-radius:12px;font-weight:1000;font-size:1.2rem;box-shadow:0 4px 0 #39116e;transition:transform .12s}
+    .letter-key{width:clamp(39px,8vw,52px);height:52px;font-size:1.5rem}
+    .letter-key:nth-child(2n){background:#ff3674;border-color:#ce245c;box-shadow:0 4px 0 #a82452}
+    .letter-key:nth-child(3n){background:#00b779;border-color:#008b57;box-shadow:0 4px 0 #006a44}
+    .letter-key.used{opacity:.3;box-shadow:none;transform:none;filter:grayscale(.4)}
+    .mini-tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+    .mini-btn{padding:9px 13px;border:2px solid #ddc5f5;border-radius:12px;color:#60319c;background:#f5eaff;font-weight:800;font-size:.8rem}
+    .recipe{display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 5px;background:#e5fff2;border:2px solid #9deac0;border-radius:17px}
+    .recipe-part{display:grid;place-items:center;min-width:0;font-size:clamp(1.4rem,4vw,2.3rem);aspect-ratio:1;flex:0 1 54px;background:#fff;border-radius:12px}
+    .recipe-part.missing{font-weight:1000;color:#e62b71;background:#ffe2f0;border:2px dashed #ee74a5}
+    .recipe-plus{font-weight:1000;color:#268456;font-size:1.13rem}
+    .code-lock{display:flex;align-items:center;justify-content:center;gap:12px;background:linear-gradient(110deg,#3b156d,#7637c6);padding:10px 12px;border-radius:19px;border:3px solid #b68bfc;color:#ffdd5b;box-shadow:0 3px 0 #5725ab}
+    .code-lock.open{background:#087d4c;border-color:#5ce59b}
+    .lock-icon{font-size:2.2rem}.code-readout{font-size:2.2rem;font-weight:1000;letter-spacing:.18em;font-variant-numeric:tabular-nums}
+    .keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;max-width:355px;width:100%;margin:auto}
+    .number-key{min-height:37px;background:#9c4ae4;border-color:#7c2dcb;box-shadow:0 3px 0 #6620b6}
+    .number-key.utility{background:#fff0d6;color:#8a4c00;border-color:#e9bb75;box-shadow:0 3px 0 #c88d48}
+    .number-key.unlock{background:#00b976;border-color:#0a9657;box-shadow:0 3px 0 #007044;font-size:.87rem}
+    .match-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .match-column{display:grid;gap:9px;min-width:0}
+    .column-label{font-size:.72rem;color:#8758b5;font-weight:1000;text-align:center;letter-spacing:.1em}
+    .match-card{min-height:58px;padding:8px 7px;min-width:0;border:2px solid #d5b9ef;border-radius:14px;background:#f2e4ff;box-shadow:0 4px 0 #ddc5f4;color:#55287f;font-weight:950;line-height:1.2;font-size:.9rem;transition:transform .12s}
+    .match-column:nth-child(2) .match-card{background:#fff2bc;border-color:#f5d875;box-shadow:0 4px 0 #f5dab0;color:#5d4500}
+    .match-card.selected{background:#b290ff;border-color:#6a2cc5;color:#2e115d}
+    .match-column .match-card.chosen{background:#aaf6bf;border-color:#00b976;box-shadow:0 4px 0 #38b76d;color:#07563a}
+    .door-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+    .door{min-width:0;min-height:75px;border:3px solid #e5b3ff;border-radius:16px;background:linear-gradient(145deg,#8b39d3,#5620a6);color:#fff3b7;font-weight:900;box-shadow:0 4px 0 #4f188d;display:grid;place-content:center;gap:2px;transition:transform .12s}
+    .door:nth-child(3n+2){background:linear-gradient(145deg,#ff5994,#dd2567);border-color:#ffb1d0;box-shadow:0 4px 0 #ae255d}
+    .door:nth-child(3n){background:linear-gradient(145deg,#04c58c,#009766);border-color:#9cf4c6;box-shadow:0 4px 0 #047953}
+    .door-icon{font-size:1.9rem;line-height:1}
+    .door-label{font-size:.76rem;overflow-wrap:anywhere}
+    .door.opened{background:#fff1cb;color:#7e551a;border-color:#ead5a2;box-shadow:0 4px 0 #d9c198}
+    .door.found{background:#d8ffd9;border-color:#50d880;color:#126942;animation:giftBounce .5s both}
+    @media(max-width:460px){.tile{min-height:76px}.tile-label{font-size:.79rem}.tile-grid{gap:7px}.letter-key{width:39px;height:44px}.letter-bank{gap:6px}.door{min-height:62px}.door-icon{font-size:1.55rem}.match-card{font-size:.83rem}.challenge-desc{font-size:.9rem}.scene{min-height:190px}.tio{width:min(70%,220px);margin-top:5px}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="brand"><span class="mark" aria-hidden="true">🎄</span><span>Escape room de Nadal</span></div>
+      <div class="top-actions">
+        <button id="musicButton" class="small-btn" type="button" aria-pressed="false">♫ Música</button>
+        <button id="uploadMusic" class="small-btn" type="button" aria-label="Carrega un fitxer MP3">⬆ MP3</button>
+        <button id="resetButton" class="small-btn" type="button">↻ Reinicia</button>
+      </div>
+    </header>
+    <div id="musicNote" class="music-note" aria-live="polite"></div>
+    <input id="audioFile" type="file" accept="audio/*,.mp3,.ogg,.wav,.m4a" class="sr-only" tabindex="-1" aria-label="Carrega la cançó del Caga Tió">
+    <audio id="music" loop preload="none"></audio>
+    <div class="intro">
+      <div>
+        <span class="eyebrow">✨ Una missió nadalenca</span>
+        <h1>El misteri del <span>Tió de Nadal!</span></h1>
+        <p>Supera 8 minijocs, fes cagar el tió i recupera tots els regals!</p>
+      </div>
+      <div class="score"><div class="score-icon" aria-hidden="true">🎁</div><div><strong id="score">0/8</strong><small>regals trobats</small></div></div>
+    </div>
+    <main class="layout">
+      <section id="stage" class="stage" aria-label="El Tió de Nadal i els regals aconseguits">
+        <div class="stage-title"><span class="dot"></span><span id="stageStatus">El tió espera que resolguis el repte…</span></div>
+        <div class="scene">
+          <div class="garland" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="star s1" aria-hidden="true">✦</div><div class="star s2" aria-hidden="true">✧</div><div class="star s3" aria-hidden="true">✦</div><div class="star s4" aria-hidden="true">✦</div>
+          <div class="snow-ground" aria-hidden="true"></div>
+          <div class="tree" aria-hidden="true">🎄</div><div class="tree right" aria-hidden="true">🎄</div>
+          <div id="tio" class="tio" role="img" aria-label="Tió somrient amb barretina vermella i manta de Nadal">
+            <div class="shadow"></div><div class="leg one"></div><div class="leg two"></div><div class="log"></div><div class="blanket"></div>
+            <div class="face"><div class="eye left"></div><div class="eye right"></div><div class="cheek left"></div><div class="cheek right"></div><div class="nose"></div><div class="smile"></div></div>
+            <div class="hat"><div class="hat-top"></div><div class="hat-band"></div></div>
+          </div>
+          <div id="stick" class="stick" aria-hidden="true"></div>
+          <div id="surprise" class="surprise" aria-hidden="true"></div>
+        </div>
+        <div class="stage-bottom">
+          <div class="inventory-label"><span>La teva col·lecció de regals</span><span id="collection">0 de 8</span></div>
+          <div id="inventory" class="inventory" aria-label="Regals trobats"></div>
+        </div>
+      </section>
+      <section class="panel" aria-label="Minijocs de Nadal">
+        <div class="progress-row"><span id="progressText">Repte 1 de 8</span><span id="progressPct">0% completat</span></div>
+        <div class="steps" id="steps" aria-hidden="true"></div>
+        <div id="playArea"></div>
+      </section>
+    </main>
+    <footer>Fet per jugar en família o a l'escola · Bon Nadal! ❤️</footer>
+  </div>
+  <div id="confetti" class="confetti" aria-hidden="true"></div>
+  <script>
+    // Vuit minijocs, cadascun amb un funcionament diferent.
+    const questions = [
+      {type:'feed',icon:'🍊',name:'El tió té una gana de llop!',q:'Què li donem per menjar al tió?',description:'Tria les dues fruites que li agraden. No es menjarà qualsevol cosa!',hint:'Busca la poma i la mandarina.',gift:'🍫',reward:'Una rajola de xocolata',joke:'Això sí que és un bon esmorzar!'},
+      {type:'riddle',icon:'🧣',name:'Operació tió calentó',q:'Endevina què el manté calent!',description:'«Soc suau i calentona, de nit m’estiro al damunt del tió. Qui soc?»',hint:'La fem servir per tapar-nos quan tenim fred.',gift:'🍬',reward:'Un grapat de caramels',joke:'Ara el tió no té gens de fred!'},
+      {type:'word',icon:'🔤',name:'Les lletres s’han escapat!',q:'Amb què fem cagar el tió?',description:'Ordena les lletres per descobrir l’objecte secret. Sobren dues lletres!',hint:'Comença amb B i acaba amb Ó.',gift:'🧸',reward:'Un osset de peluix',joke:'Ja tenim l’eina màgica!'},
+      {type:'menu',icon:'👩‍🍳',name:'El gran cuiner de Nadal',q:'Què falta a l’escudella de Nadal?',description:'El cuiner ha preparat el brou, però li falta la pasta tradicional. Tria l’ingredient!',hint:'Són peces de pasta grans, amb forma de closca.',gift:'🧁',reward:'Una magdalena de festa',joke:'El dinar de Nadal està salvat!'},
+      {type:'code',icon:'🔐',name:'La caixa forta de Nadal',q:'Quin dia de desembre és Nadal?',description:'Introdueix el dia amb dues xifres per obrir el pany secret.',hint:'És l’endemà de la vigília de Nadal, el 24 de desembre.',gift:'🪀',reward:'Un io-io de colors',joke:'Codi secret desxifrat!'},
+      {type:'match',icon:'🍽️',name:'El menú s’ha barrejat!',q:'Quin plat mengem a cada festa?',description:'Toca una celebració i, després, el seu plat tradicional. Troba les tres parelles!',hint:'Nadal: galets. Sant Esteve: canelons. Reis: tortell.',gift:'🧩',reward:'Un trencaclosques',joke:'Quina bona pinta que fa tot!'},
+      {type:'hide',icon:'🔎',name:'Un pessebre trapella',q:'On s’amaga el caganer?',description:'Per algun racó del pessebre hi ha una figura molt divertida. Obre les caselles per trobar-la!',hint:'Busca bé darrere les estrelles. No es troba mai al mateix lloc!',gift:'📚',reward:'Un conte màgic',joke:'Us hem trobat, senyor caganer!'},
+      {type:'kings',icon:'👑',name:'La missió dels Reis d’Orient',q:'Qui porta els regals la nit de Reis?',description:'Els tres Reis han perdut les seves corones! Tria els seus tres noms.',hint:'Melcior, Gaspar i Baltasar.',gift:'🌟',reward:'L’estrella màgica de Nadal',joke:'Els tres Reis ja poden sortir de cavalcada!'}
+    ];
+    const HITS_REQUIRED = 3;
+    const state = {index:0, hits:0, gifts:[], phase:'question'};
+    let rewardTimer=null;
+    const el = id => document.getElementById(id);
+    const playArea = el('playArea'), stage = el('stage'), tio = el('tio');
+    const btn = (label, cls, handler) => {
+      const b = document.createElement('button'); b.type='button'; b.className=cls; b.textContent=label; b.addEventListener('click',handler); return b;
+    };
+    function title(text, id='questionTitle') {
+      const h=document.createElement('h2');h.id=id;h.textContent=text;h.tabIndex=-1;return h;
+    }
+    function paragraph(text, cls) {const p=document.createElement('p');p.className=cls;p.textContent=text;return p;}
+    function updateUI(){
+      const n=questions.length, won=state.gifts.length;
+      el('score').textContent=won+'/'+n;
+      el('collection').textContent=won+' de '+n;
+      el('progressText').textContent=state.phase==='finished'?'Missió completada!':'Repte '+(state.index+1)+' de '+n;
+      el('progressPct').textContent=Math.round(won/n*100)+'% completat';
+      el('steps').replaceChildren();
+      el('inventory').replaceChildren();
+      questions.forEach((question,i)=>{
+        const step=document.createElement('span');
+        step.className=i<won?'done':i===state.index&&state.phase!=='finished'?'current':'';
+        el('steps').append(step);
+        const slot=document.createElement('span');slot.className='slot'+(i<won?' filled':'');
+        slot.textContent=i<won?state.gifts[i].gift:'?';
+        slot.setAttribute('aria-label',i<won?state.gifts[i].reward:'Regal '+(i+1)+' pendent');
+        el('inventory').append(slot);
+      });
+      el('steps').style.gridTemplateColumns='repeat('+n+',1fr)';
+      el('inventory').style.gridTemplateColumns='repeat('+n+',1fr)';
+      const ready=state.phase==='hit';
+      stage.classList.toggle('ready',ready);tio.classList.toggle('ready',ready);
+      el('stageStatus').textContent={question:'El tió espera que resolguis el repte…',solved:'Repte superat!',hit:'El tió està a punt!',reward:'Sorpresa! Un regal nou!',finished:'Tots els regals recuperats!'}[state.phase];
+    }
+    function focusTitle(){requestAnimationFrame(()=>{const h=el('questionTitle');if(h)h.focus({preventScroll:true});});}
+    // Cada prova és interactiva i conserva la mateixa recompensa: tres cops al tió.
+    let solveTimer=null;
+    const shuffle=values=>{const out=[...values];for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}return out;};
+    function make(tag,cls='',text=''){const e=document.createElement(tag);e.className=cls;if(text)e.textContent=text;return e;}
+    function setFeedback(feedback,text,kind=''){feedback.textContent=text;feedback.className='feedback'+(kind?' '+kind:'');}
+    function flashBad(b){b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');}
+    function win(feedback){
+      if(state.phase!=='question')return;
+      state.phase='solved';
+      setFeedback(feedback,'🎉 '+questions[state.index].joke,'success');
+      stage.classList.add('ready');el('stageStatus').textContent='Repte superat!';
+      celebrate(18);
+      clearTimeout(solveTimer);
+      solveTimer=setTimeout(()=>{solveTimer=null;if(state.phase==='solved'){state.phase='hit';state.hits=0;renderHit();focusTitle();}},650);
+    }
+    function tile(emoji,word,handler){
+      const b=btn('','tile',handler);const icon=make('span','tile-icon',emoji);icon.setAttribute('aria-hidden','true');
+      b.append(icon,make('span','tile-label',word));return b;
+    }
+    function markGood(b){b.classList.add('chosen');b.disabled=true;}
+    function renderMulti(root,feedback,items,goal,initial,errorText){
+      const counter=make('div','mini-counter','0 / '+goal+' trobats');
+      counter.setAttribute('aria-live','polite');
+      const grid=make('div','tile-grid');
+      let count=0;
+      shuffle(items).forEach(item=>{
+        let b;
+        b=tile(item[0],item[1],()=>{
+          if(state.phase!=='question'||b.disabled)return;
+          if(item[2]){
+            markGood(b);count++;counter.textContent=count+' / '+goal+' trobats';
+            if(count===goal)win(feedback);
+            else setFeedback(feedback,'✨ '+item[1]+'! En falta '+(goal-count===1?'un':String(goal-count))+'.','success');
+          }else{
+            flashBad(b);setFeedback(feedback,item[3]||errorText,'error');
+          }
+        });grid.append(b);
+      });root.append(counter,grid);setFeedback(feedback,initial);
+    }
+    function renderRiddle(root,feedback){
+      const illustration=make('div','riddle-scene','❄️  🥶  ❄️');illustration.setAttribute('aria-hidden','true');root.append(illustration);
+      const grid=make('div','tile-grid two');
+      shuffle([['☂️','Un paraigua',false],['🧣','Una manta',true],['🧦','Un mitjó gegant',false],['📄','Un full de paper',false]]).forEach(([emoji,word,correct])=>{
+        let b;b=tile(emoji,word,()=>{if(state.phase!=='question')return;if(correct){markGood(b);win(feedback);}else{flashBad(b);setFeedback(feedback,'Brrr! El tió encara té fred. Torna-ho a provar!','error');}});grid.append(b);
+      });root.append(grid);setFeedback(feedback,'Quin objecte resol l’endevinalla?');
+    }
+    function renderWord(root,feedback){
+      const secret='BASTÓ',ordered=shuffle([...secret,'P','R']);
+      const slots=make('div','letter-slots');slots.setAttribute('aria-label','Paraula secreta de cinc lletres');
+      const keyboard=make('div','letter-bank');let picked=[];
+      const letters=[];
+      const show=()=>{
+        slots.replaceChildren();
+        for(let i=0;i<secret.length;i++){const letter=picked[i];const box=make('span','letter-slot'+(letter?' filled':''),letter?letter.textContent:'·');slots.append(box);}
+        if(picked.length===secret.length){
+          if(picked.map(b=>b.textContent).join('')===secret)win(feedback);
+          else setFeedback(feedback,'No és aquesta paraula! Pots esborrar una lletra o tornar a començar.','error');
+        }else setFeedback(feedback,'Lletres col·locades: '+picked.length+' / '+secret.length);
+      };
+      ordered.forEach(char=>{let b;b=btn(char,'letter-key',()=>{if(state.phase!=='question'||picked.length>=secret.length)return;picked.push(b);b.disabled=true;b.classList.add('used');show();});letters.push(b);keyboard.append(b);});
+      const tools=make('div','mini-tools');
+      tools.append(btn('⌫ Esborra','mini-btn',()=>{if(state.phase!=='question'||!picked.length)return;const b=picked.pop();b.disabled=false;b.classList.remove('used');show();}),btn('↻ Torna a començar','mini-btn',()=>{if(state.phase!=='question')return;picked=[];letters.forEach(b=>{b.disabled=false;b.classList.remove('used');});show();}));
+      root.append(slots,keyboard,tools);show();
+    }
+    function renderMenu(root,feedback){
+      const recipe=make('div','recipe');
+      recipe.append(make('span','recipe-part','🥕'),make('span','recipe-plus','+'),make('span','recipe-part','🥣'),make('span','recipe-plus','+'),make('span','recipe-part missing','?'),make('span','recipe-plus','='),make('span','recipe-part','🍲'));
+      recipe.setAttribute('aria-label','Pastanaga més brou més ingredient secret igual a escudella');root.append(recipe);
+      const grid=make('div','tile-grid two');
+      shuffle([['🐚','Galets',true],['🍚','Arròs',false],['🍝','Espaguetis',false],['🥔','Patates fregides',false]]).forEach(([emoji,word,correct])=>{
+        let b;b=tile(emoji,word,()=>{if(state.phase!=='question')return;if(correct){recipe.querySelector('.missing').textContent='🐚';markGood(b);win(feedback);}else{flashBad(b);setFeedback(feedback,'Nyam! Però el cuiner busca una altra cosa.','error');}});grid.append(b);
+      });root.append(grid);setFeedback(feedback,'El brou és a punt. Què hi posem?');
+    }
+    function renderCode(root,feedback){
+      let digits='';
+      const lock=make('div','code-lock');lock.setAttribute('aria-label','Pany secret');
+      const lockIcon=make('span','lock-icon','🔒');const readout=make('div','code-readout','– –');readout.setAttribute('aria-live','polite');lock.append(lockIcon,readout);
+      const keys=make('div','keypad');
+      const draw=()=>{readout.textContent=(digits[0]||'–')+' '+(digits[1]||'–');};
+      const number=d=>{if(state.phase!=='question'||digits.length>=2)return;digits+=d;draw();setFeedback(feedback,'Prem OBRE per comprovar el codi.');};
+      for(let d=1;d<=9;d++)keys.append(btn(String(d),'number-key',()=>number(String(d))));
+      keys.append(btn('⌫','number-key utility',()=>{if(state.phase!=='question')return;digits=digits.slice(0,-1);draw();}),btn('0','number-key',()=>number('0')),btn('OBRE','number-key unlock',()=>{
+        if(state.phase!=='question')return;
+        if(digits==='25'){lockIcon.textContent='🔓';lock.classList.add('open');win(feedback);}
+        else{digits='';draw();setFeedback(feedback,'🔐 El pany no s’obre! Torna a provar el dia correcte.','error');}
+      }));
+      root.append(lock,keys);setFeedback(feedback,'Escriu el dia de Nadal.');
+    }
+    function renderMatch(root,feedback){
+      const pairs=[['🎄 Nadal','🍲 Sopa de galets'],['🍽️ Sant Esteve','🥘 Canelons'],['👑 Reis','🍩 Tortell de Reis']];
+      const grid=make('div','match-grid'),left=make('div','match-column'),right=make('div','match-column');
+      let active=null,count=0;
+      const leftButtons=[],rightButtons=[];
+      left.append(make('div','column-label','FESTES'));right.append(make('div','column-label','PLATS'));
+      pairs.forEach((p,i)=>{
+        let b;b=btn(p[0],'match-card',()=>{if(state.phase!=='question'||b.disabled)return;
+          active=i;leftButtons.forEach(x=>{x.classList.toggle('selected',x===b);x.setAttribute('aria-pressed',String(x===b));});
+          setFeedback(feedback,'Ara busca el plat de '+p[0].slice(p[0].indexOf(' ')+1)+'.');
+        });b.setAttribute('aria-pressed','false');leftButtons[i]=b;left.append(b);
+      });
+      shuffle(pairs.map((_,i)=>i)).forEach(i=>{
+        let b;b=btn(pairs[i][1],'match-card',()=>{
+          if(state.phase!=='question'||b.disabled)return;
+          if(active===null){setFeedback(feedback,'Primer tria una festa a l’esquerra.');return;}
+          if(active===i){
+            const l=leftButtons[active];l.classList.remove('selected');l.setAttribute('aria-pressed','false');markGood(l);markGood(b);
+            active=null;count++;
+            if(count===pairs.length)win(feedback);else setFeedback(feedback,'✨ '+count+' de '+pairs.length+' parelles!','success');
+          }else{flashBad(b);setFeedback(feedback,'Aquesta parella no encaixa. Prova un altre plat!','error');}
+        });rightButtons[i]=b;right.append(b);
+      });
+      grid.append(left,right);root.append(grid);setFeedback(feedback,'Tria una celebració per començar.');
+    }
+    function renderHide(root,feedback){
+      const characters=shuffle([['💩','El caganer',true],['🐑','Una ovella'],['👼','Un àngel'],['🐪','Un camell'],['🫏','Un ase'],['🐂','Un bou'],['🛖','L’estable'],['⭐','L’estrella'],['🐐','Una cabreta']]);
+      const grid=make('div','door-grid');let opened=0;
+      characters.forEach(([emoji,name,correct],i)=>{
+        let b;b=btn('','door',()=>{
+          if(state.phase!=='question'||b.disabled)return;
+          b.replaceChildren(make('span','door-icon',emoji),make('span','door-label',name));b.classList.add('opened');b.setAttribute('aria-label',name);b.disabled=true;opened++;
+          if(correct){b.classList.add('found');win(feedback);}
+          else setFeedback(feedback,'Has trobat '+name.toLocaleLowerCase('ca')+'! El caganer encara s’amaga. ('+opened+'/9)');
+        });b.setAttribute('aria-label','Obre l’amagatall '+(i+1));b.append(make('span','door-icon','✦'),make('span','door-label',String(i+1)));grid.append(b);
+      });root.append(grid);setFeedback(feedback,'Toca un amagatall del pessebre.');
+    }
+    function renderQuestion(focus=false){
+      clearTimeout(solveTimer);solveTimer=null;
+      state.phase='question';state.hits=0;el('surprise').classList.remove('show');playArea.replaceChildren();updateUI();
+      const item=questions[state.index];
+      const kicker=make('div','question-kicker');
+      const ico=make('span','q-icon',item.icon);ico.setAttribute('aria-hidden','true');
+      kicker.append(ico,make('span','challenge-name',item.name));
+      playArea.append(kicker,title(item.q),paragraph(item.description,'challenge-desc'));
+      const root=make('div','minigame');root.setAttribute('role','group');root.setAttribute('aria-labelledby','questionTitle');
+      const feedback=paragraph('','feedback');feedback.setAttribute('aria-live','polite');
+      if(item.type==='feed'){
+        renderMulti(root,feedback,[['🍊','Mandarina',true],['🍎','Poma',true],['🧦','Mitjó',false,'Ecs! El tió no menja mitjons!'],['🪨','Pedra',false,'Au! Això li faria mal a les dents!'],['🧼','Sabó',false,'Ui! No volem un tió que faci bombolles!'],['🔑','Clau',false,'Això serveix per obrir portes, no per esmorzar!']],2,'Tria dues fruites per alimentar-lo.','Prova una altra cosa!');
+      }else if(item.type==='riddle')renderRiddle(root,feedback);
+      else if(item.type==='word')renderWord(root,feedback);
+      else if(item.type==='menu')renderMenu(root,feedback);
+      else if(item.type==='code')renderCode(root,feedback);
+      else if(item.type==='match')renderMatch(root,feedback);
+      else if(item.type==='hide')renderHide(root,feedback);
+      else if(item.type==='kings')renderMulti(root,feedback,[['👑','Melcior',true],['👑','Gaspar',true],['👑','Baltasar',true],['🎅','Pare Noel',false,'El Pare Noel visita cases, però no és un Rei d’Orient!'],['🧙','Merlí',false,'Aquest és un mag molt famós, però no és un dels Reis!'],['🤖','Robonet',false,'Un robot amb corona? Aquesta sí que és bona!']],3,'Tria els tres Reis d’Orient.','Torna-ho a provar!');
+      const helper=make('div','helper');
+      helper.append(btn('💡 Vull una pista','hint-btn',()=>{if(state.phase==='question')setFeedback(feedback,'Pista: '+item.hint);}),paragraph('Sense pressa!','meta-note'));
+      playArea.append(root,feedback,helper);
+      if(focus)focusTitle();
+    }
+    function renderHit(){
+      playArea.replaceChildren();updateUI();
+      const label=document.createElement('div');label.className='success-tag';label.textContent='✓ Repte superat!';
+      const em=document.createElement('div');em.className='big-emoji';em.textContent='🥳';em.setAttribute('aria-hidden','true');
+      playArea.append(label,em,title('Ara, fes cagar el tió!'));
+      playArea.append(paragraph('Canteu la cançó del tió i feu '+HITS_REQUIRED+' cops amb el botó.','success-text'));
+      const hits=document.createElement('div');hits.className='hits';hits.id='hits';hits.setAttribute('aria-label','Cops al tió');
+      for(let i=0;i<HITS_REQUIRED;i++){const dot=document.createElement('span');dot.className='hit-dot';dot.textContent='🪵';dot.setAttribute('aria-hidden','true');hits.append(dot);}
+      const fb=paragraph('0 de '+HITS_REQUIRED+' cops','feedback');fb.id='hitCount';fb.setAttribute('aria-live','polite');
+      const button=btn('🪵 Fes un cop al tió!','cta',hit);button.id='hitButton';
+      playArea.append(hits,fb,button);
+    }
+    function hit(){
+      if(state.phase!=='hit')return;
+      state.hits++;
+      const stick=el('stick');tio.classList.remove('hit');stick.classList.remove('swing');void tio.offsetWidth;tio.classList.add('hit');stick.classList.add('swing');
+      [...el('hits').children].forEach((d,i)=>d.classList.toggle('done',i<state.hits));
+      el('hitCount').textContent=state.hits+' de '+HITS_REQUIRED+' cops';
+      if(state.hits>=HITS_REQUIRED){
+        state.phase='reward';el('hitButton').disabled=true;el('hitButton').textContent='✨ Mira què ha cagat!';
+        rewardTimer=setTimeout(()=>{rewardTimer=null;if(state.phase==='reward'&&state.gifts.length===state.index)reward();},380);
+      }
+    }
+    function reward(){
+      const item=questions[state.index];state.gifts.push(item);
+      el('surprise').textContent=item.gift;el('surprise').classList.remove('show');void el('surprise').offsetWidth;el('surprise').classList.add('show');
+      playArea.replaceChildren();updateUI();
+      const label=document.createElement('div');label.className='success-tag';label.textContent='🎉 Regal recuperat!';
+      const gift=document.createElement('div');gift.className='gift-reveal';gift.textContent=item.gift;gift.setAttribute('aria-hidden','true');
+      playArea.append(label,title('Mira què ha cagat!'),gift,paragraph(item.reward,'reward-name'));
+      const last=state.index===questions.length-1;
+      playArea.append(btn(last?'🌟 Veure el final':'Següent repte →','cta green',()=>{if(last){finish();}else{state.index++;renderQuestion(true);}}));
+      celebrate();focusTitle();
+    }
+    function finish(){
+      state.phase='finished';el('surprise').classList.remove('show');playArea.replaceChildren();updateUI();
+      const label=document.createElement('div');label.className='success-tag';label.textContent='✓ Missió complerta!';
+      playArea.append(label,title('Heu salvat el Nadal! 🎉'));
+      playArea.append(paragraph('Heu superat tots els minijocs i heu aconseguit els '+questions.length+' regals del tió. Sou uns experts en el Nadal a Catalunya!','success-text'));
+      const gifts=document.createElement('div');gifts.className='final-gifts';gifts.textContent=state.gifts.map(g=>g.gift).join(' ');
+      playArea.append(gifts,paragraph('El tió us desitja un molt bon Nadal!','reward-name'),btn('🎄 Torna a jugar','cta green',reset));
+      celebrate(90);focusTitle();
+    }
+    function reset(){
+      clearTimeout(rewardTimer);rewardTimer=null;clearTimeout(solveTimer);solveTimer=null;state.index=0;state.hits=0;state.gifts=[];state.phase='question';el('confetti').replaceChildren();renderQuestion(true);
+    }
+    function celebrate(amount=50){
+      if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+      const container=el('confetti'), colors=['#ff326c','#ffda43','#00c97d','#15b9ff','#a345e8','#ffffff'];
+      for(let i=0;i<amount;i++){const piece=document.createElement('i');piece.style.background=colors[i%colors.length];piece.style.setProperty('--x',(Math.random()-.5)*innerWidth*1.6+'px');piece.style.setProperty('--y',((Math.random()-.2)*innerHeight)+'px');piece.style.setProperty('--r',(Math.random()*1000-500)+'deg');piece.style.animationDelay=Math.random()*.15+'s';container.append(piece);setTimeout(()=>piece.remove(),1500);}
+    }
+    el('resetButton').addEventListener('click',()=>{if(!state.index&&!state.gifts.length&&state.phase==='question'){reset();return;}if(confirm('Vols tornar a començar? Perdràs els regals trobats.'))reset();});
+    // Música opcional: posa el teu enregistrament a assets/caga-tio.mp3,
+    // o carrega'l amb el botó MP3. No s'envia el fitxer a cap servidor.
+    const audio=el('music'), musicButton=el('musicButton'), fileInput=el('audioFile');
+    let objectURL=null, sourceReady=false;
+    function musicUI(){musicButton.textContent=audio.paused?'♫ Música':'⏸ Pausa música';musicButton.setAttribute('aria-pressed',String(!audio.paused));}
+    async function playMusic(){
+      try{await audio.play();sourceReady=true;el('musicNote').textContent='';}catch{sourceReady=false;el('musicNote').textContent='Prem «MP3» per carregar la cançó del tió.';}musicUI();
+    }
+    musicButton.addEventListener('click',()=>{
+      if(!audio.paused){audio.pause();musicUI();return;}
+      if(!sourceReady&&!objectURL){audio.src='assets/caga-tio.mp3';}
+      playMusic();
+    });
+    el('uploadMusic').addEventListener('click',()=>fileInput.click());
+    fileInput.addEventListener('change',async()=>{
+      const f=fileInput.files[0];if(!f)return;
+      if(objectURL)URL.revokeObjectURL(objectURL);
+      objectURL=URL.createObjectURL(f);audio.src=objectURL;
+      try{await audio.play();sourceReady=true;el('musicNote').textContent='Cançó carregada: '+f.name;}catch{el('musicNote').textContent='No s’ha pogut reproduir aquest fitxer. Prova un MP3.';}musicUI();
+      fileInput.value='';
+    });
+    audio.addEventListener('play',musicUI);audio.addEventListener('pause',musicUI);
+    renderQuestion();
+  </script>
+</body>
+</html>
